@@ -115,7 +115,7 @@ def stackplot(axes, x, *args,
     elif baseline == 'weighted_wiggle':
         total = np.sum(y, 0)
         # multiply by 1/total (or zero) to avoid infinities in the division:
-        inv_total = np.zeros_like(total)
+        inv_total = np.zeros_like(total, dtype=float)
         mask = total > 0
         inv_total[mask] = 1.0 / total[mask]
         increase = np.hstack((y[:, 0:1], np.diff(y)))
